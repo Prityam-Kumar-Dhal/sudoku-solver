@@ -1,0 +1,12 @@
+# Core app & cloud-safe vision dependencies (Linux / Streamlit Community Cloud compatible)
+streamlit>=1.36.0
+numpy>=1.26.0
+pandas>=2.0.0
+pillow>=10.0.0
+opencv-python-headless>=4.9.0
+pytesseract>=0.3.10
+
+# Optional fallback OCR engine (pure pip, NO external binary needed).
+# Commented out by default for Streamlit Community Cloud because PyTorch
+# can exceed the free ~1 GB RAM limit. Uncomment for local EasyOCR fallback:
+# easyocr>=1.7.1
