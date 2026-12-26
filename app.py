@@ -500,17 +500,31 @@ BASE_CSS = """
   }
   .nerd-footer span { color: #FDE047; font-weight: 800; }
 
-  /* Tabs typography & colorful highlight */
+  /* Tabs typography — clean larger dark text on crisp frosted pill bar */
+  div[data-baseweb="tab-list"] {
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(10px) !important;
+      border-radius: 12px !important;
+      padding: 6px 12px !important;
+      gap: 0.75rem !important;
+      border: 1px solid rgba(255, 255, 255, 0.65) !important;
+      box-shadow: 0 6px 20px rgba(15, 10, 40, 0.22) !important;
+      margin-bottom: 0.75rem !important;
+  }
   button[data-baseweb="tab"] p {
-      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace !important;
-      font-weight: 700 !important;
-      font-size: 0.88rem !important;
-      letter-spacing: 0.02em;
-      color: #F8FAFC !important;
+      font-family: 'Space Grotesk', system-ui, sans-serif !important;
+      font-weight: 800 !important;
+      font-size: 1.08rem !important;
+      letter-spacing: -0.01em !important;
+      color: #0F172A !important;
+  }
+  button[data-baseweb="tab"][aria-selected="true"] p {
+      color: #1E1B4B !important;
   }
   div[data-baseweb="tab-highlight"] {
-      background: linear-gradient(90deg, #F43F5E, #FDE047, #22D3EE) !important;
-      height: 3px !important;
+      background: linear-gradient(90deg, #EC4899, #8B5CF6, #06B6D4) !important;
+      height: 4px !important;
+      border-radius: 4px !important;
   }
   /* Crisp vibrant gradient primary button */
   button[kind="primary"] {
@@ -1030,52 +1044,26 @@ def _init_state() -> None:
 
 
 _init_state()
-_global_ocr = get_ocr_status(st.session_state.ocr_tess_path or None)
 
 # ---------------------------------------------------------------------------
-# Hero Terminal Header
+# Hero Header (clean, colorful, jargon-free)
 # ---------------------------------------------------------------------------
-ocr_pill_cls = "ok" if _global_ocr.can_ocr else "amber"
-if _global_ocr.active_engine == "pytesseract":
-    ocr_pill_txt = "OCR: TESSERACT + CV2"
-elif _global_ocr.active_engine == "easyocr":
-    ocr_pill_txt = "OCR: EASYOCR + CV2"
-else:
-    ocr_pill_txt = "OCR: ENGINE MISSING"
-
 st.markdown(
     '<div class="hero-terminal">'
     '<div class="hero-rainbow"></div>'
-    '<div class="hero-chrome">'
-    '<span class="chrome-dots">'
-    '<span class="chrome-dot" style="background:#EF4444;"></span>'
-    '<span class="chrome-dot" style="background:#F59E0B;"></span>'
-    '<span class="chrome-dot" style="background:#10B981;"></span>'
-    '</span>'
-    '<span>root@csp-lab:~/sudoku-solver$ python -m streamlit run app.py</span>'
-    '<span>PID: 0x2A · UTF-8</span>'
-    '</div>'
     '<div class="hero-body">'
-    '<div class="hero-prompt">&gt; init_engine --algo=bitmask-mrv --sizes=4..25<span class="hero-cursor"></span></div>'
-    '<h1 class="hero-title">SUDOKU // CSP ENGINE</h1>'
-    '<p class="hero-sub">'
-    'Constraint-Satisfaction Studio for Numerical, Alphabetical &amp; Alphanumerical puzzles. '
-    'Powered by arbitrary-precision bitmasks, Naked/Hidden Singles propagation, MRV backtracking, '
-    'and an OpenCV + Tesseract/EasyOCR vision pipeline.'
+    '<h1 class="hero-title">Sudoku Solver Studio</h1>'
+    '<p class="hero-sub" style="margin-bottom:0;">'
+    'Solve Numerical, Alphabetical &amp; Alphanumerical Sudoku puzzles from 4×4 up to 25×25 — '
+    'enter clues manually or upload a photo.'
     '</p>'
-    '<div class="status-strip">'
-    '<span class="status-pill ok"><span class="live-dot"></span> SOLVER: ONLINE</span>'
-    '<span class="status-pill cyan">BITMASK: ARBITRARY-PRECISION</span>'
-    f'<span class="status-pill {ocr_pill_cls}">{ocr_pill_txt}</span>'
-    '<span class="status-pill violet">GRIDS: 4×4 → 25×25 (12 TOPOLOGIES)</span>'
-    '</div>'
     '</div>'
     '</div>',
     unsafe_allow_html=True,
 )
 
 tab_ocr, tab_manual = st.tabs(
-    ["📡 [0x0A] Mode A: Image Upload (OCR Auto-Fill)", "⌨️ [0x0B] Mode B: Manual Grid Builder"]
+    ["📷 Mode A: Image Upload (OCR Auto-Fill)", "✏️ Mode B: Manual Grid Builder"]
 )
 
 
